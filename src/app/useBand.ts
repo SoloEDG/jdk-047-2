@@ -5,8 +5,17 @@ import { defaultRule } from '../features/rules';
 import { makePattern } from '../features/grid';
 import { defaultVoices } from '../features/mapping';
 import { defaultRhythm } from '../features/rhythm';
+import { defaultReactions } from '../features/reactions';
 function initialDocument(): BandDocument {
-  return { size: 24, seed: makePattern('garden', 24), rule: structuredClone(defaultRule), voices: structuredClone(defaultVoices), rhythm: defaultRhythm() };
+  return {
+    size: 24,
+    seed: makePattern('forest', 24),
+    mode: 'reaction',
+    rule: structuredClone(defaultRule),
+    reactions: defaultReactions(),
+    voices: structuredClone(defaultVoices),
+    rhythm: defaultRhythm(),
+  };
 }
 export function useBand() {
   const [document, setDocument] = useState(initialDocument);

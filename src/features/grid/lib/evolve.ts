@@ -14,13 +14,13 @@ export function evolve(grid: Grid, size: number, rule: Rule): Evolution {
             nx = (nx + size) % size;
             ny = (ny + size) % size;
           }
-          if (nx >= 0 && nx < size && ny >= 0 && ny < size) count += grid[ny * size + nx];
+          if (nx >= 0 && nx < size && ny >= 0 && ny < size && grid[ny * size + nx] !== 0) count += 1;
         }
       }
       const index = y * size + x;
-      const alive = grid[index] === 1;
+      const alive = grid[index] !== 0;
       next[index] = (alive ? rule.survive : rule.birth).includes(count) ? 1 : 0;
-      if (next[index] !== grid[index]) events.push({ index, x, y, kind: next[index] ? 'birth' : 'death' });
+      if ((next[index] !== 0) !== alive) events.push({ index, x, y, kind: next[index] ? 'birth' : 'death' });
     }
   }
   return { grid: next, events };
